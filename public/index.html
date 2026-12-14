@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Sport – Sportswear and gear, delivered across Morocco</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c1226;--paper:#eceff3;--blue:#2447ff;--red:#d8232a;--white:#fff;--mute:#5b6478}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+h1,h2,.logo{font-family:'Big Shoulders Display',Impact,'Arial Narrow',sans-serif;font-weight:900;line-height:.92;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+.bar{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:8px}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;background:rgba(236,239,243,.9);backdrop-filter:blur(10px)}
+.logo{font-size:32px}
+nav a{color:inherit;text-decoration:none;font-weight:600;margin-left:24px}
+.cartbtn{background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-weight:800}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:6vh 5vw 8vh;min-height:78vh;overflow:hidden}
+.hero h1{font-size:clamp(56px,10vw,150px);text-transform:uppercase}
+.hero h1 span{color:var(--blue)}
+.hero p{max-width:44ch;margin:22px 0 28px;color:var(--mute);font-size:18px}
+.cta{display:inline-block;background:var(--blue);color:#fff;padding:16px 34px;border-radius:99px;font-weight:800;text-decoration:none;transition:transform .2s}
+.cta:hover{transform:translateY(-3px) scale(1.03)}
+.stage{perspective:1000px;display:grid;place-items:center;height:420px}
+.rig{transform-style:preserve-3d;transform:rotateX(var(--rx,-12deg)) rotateY(var(--ry,20deg));transition:transform .15s}
+.cube{width:240px;height:240px;position:relative;transform-style:preserve-3d;animation:spin 16s linear infinite}
+.face{position:absolute;inset:0;display:grid;place-items:center;font-size:100px;border:3px solid var(--ink);background:rgba(36,71,255,.9)}
+.face:nth-child(even){background:rgba(216,35,42,.92)}
+.face:nth-child(1){transform:translateZ(120px)}.face:nth-child(2){transform:rotateY(90deg) translateZ(120px)}
+.face:nth-child(3){transform:rotateY(180deg) translateZ(120px)}.face:nth-child(4){transform:rotateY(-90deg) translateZ(120px)}
+.face:nth-child(5){transform:rotateX(90deg) translateZ(120px)}.face:nth-child(6){transform:rotateX(-90deg) translateZ(120px)}
+.shadow{position:absolute;bottom:20px;width:240px;height:30px;border-radius:50%;background:rgba(12,18,38,.25);filter:blur(14px)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+
+.shop{padding:6vh 5vw}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.head h2{font-size:clamp(40px,6vw,76px);text-transform:uppercase}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{background:transparent;border:2px solid var(--ink);border-radius:99px;padding:8px 18px;font-weight:600}
+.filters button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;perspective:1200px}
+.card{background:var(--white);border-radius:6px;overflow:hidden;transform-style:preserve-3d;transition:transform .15s,box-shadow .2s;will-change:transform}
+.card:hover{box-shadow:0 24px 40px -18px rgba(12,18,38,.45)}
+.pic{height:210px;display:grid;place-items:center;font-size:92px;transform:translateZ(40px)}
+.info{padding:16px 18px 20px;transform:translateZ(24px)}
+.info small{color:var(--mute)}
+.info h3{font-size:18px;margin:2px 0 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:800;font-size:20px}
+select.size{border:2px solid var(--ink);border-radius:6px;padding:6px;font:inherit;background:#fff}
+.add{background:var(--blue);color:#fff;border-radius:99px;padding:10px 16px;font-weight:800}
+
+.promo{background:var(--ink);color:#fff;padding:8vh 5vw;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.promo h2{font-size:48px;color:#fff}.promo p{color:#b8c0d4;margin-top:8px}
+footer{padding:36px 5vw;color:var(--mute);font-size:14px}
+
+.veil{position:fixed;inset:0;background:rgba(12,18,38,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.veil.open{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;z-index:40;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+aside.open{transform:none}
+.ah{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #dde1e8}
+.ah h2{font-size:34px}
+.ab{flex:1;overflow:auto;padding:18px 22px}
+.line{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eef0f4}
+.line .ic{font-size:34px}.line .t{flex:1;font-weight:600;font-size:14px}
+.qty button{width:26px;height:26px;border-radius:50%;background:var(--paper);font-weight:800}
+.sum{margin:14px 0;font-size:14px}.sum div{display:flex;justify-content:space-between;padding:3px 0}.sum .tot{font-weight:800;font-size:18px}
+form{display:grid;gap:10px;margin-top:10px}
+input,textarea,form select{width:100%;border:2px solid #cfd5e0;border-radius:6px;padding:10px;font:inherit}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay label{border:2px solid #cfd5e0;border-radius:6px;padding:10px;font-weight:600;font-size:14px;cursor:pointer}
+.pay input{width:auto;margin-right:6px}
+.pay label:has(input:checked){border-color:var(--blue);background:#eef1ff}
+.place{background:var(--red);color:#fff;border-radius:99px;padding:14px;font-weight:800}
+.msg{font-size:14px;font-weight:600}.msg.err{color:var(--red)}.msg.ok{color:#127a3c}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+
+@media(max-width:820px){.hero{grid-template-columns:1fr}.stage{height:320px}.promo{grid-template-columns:1fr}nav a{display:none}}
+@media(prefers-reduced-motion:reduce){.cube{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Delivery across Morocco · Pay on delivery · Free shipping from 500 MAD</div>
+<nav>
+  <div class="logo">Atlas Sport</div>
+  <div><a href="#shop">Shop</a><a href="#why">Why Atlas</a>
+  <button class="cartbtn" id="open-cart" aria-label="Open cart">Cart (<span id="count">0</span>)</button></div>
+</nav>
+
+<section class="hero" id="hero">
+  <div>
+    <h1>Built for the way <span>Morocco</span> moves</h1>
+    <p>Football boots, running shoes and training kit. Order online and pay on delivery in any Moroccan city.</p>
+    <a class="cta" href="#shop">Shop the collection</a>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="rig" id="rig">
+      <div class="cube"><div class="face">👟</div><div class="face">⚽</div><div class="face">🏀</div><div class="face">🎾</div><div class="face">👕</div><div class="face">🧥</div></div>
+    </div>
+    <div class="shadow"></div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="head"><h2>New season gear</h2><div class="filters" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="promo" id="why">
+  <div><h2>Pay on delivery</h2><p>Check your order at the door and pay the courier in cash.</p></div>
+  <div><h2>Delivery in 2–4 days</h2><p>We ship to every major city, from Tangier to Laayoune.</p></div>
+  <div><h2>Easy size swaps</h2><p>Wrong size? Call us and we exchange it.</p></div>
+</section>
+<footer>© Atlas Sport. Prices in MAD, VAT included. Delivery within Morocco only.</footer>
+
+<div class="veil" id="veil"></div>
+<aside id="drawer" aria-label="Cart">
+  <div class="ah"><h2>Your cart</h2><button id="close-cart" aria-label="Close cart" style="background:none;font-size:26px">✕</button></div>
+  <div class="ab">
+    <div id="lines"></div>
+    <div class="sum" id="sum"></div>
+    <form id="form" hidden>
+      <input name="name" placeholder="Full name" autocomplete="name" required>
+      <input name="phone" placeholder="Phone, e.g. 0612345678" inputmode="tel" autocomplete="tel" required>
+      <select name="city" id="city" required><option value="">City</option></select>
+      <textarea name="address" rows="2" placeholder="Delivery address" required></textarea>
+      <div class="pay">
+        <label><input type="radio" name="payment" value="cod" checked>Cash on delivery</label>
+        <label><input type="radio" name="payment" value="card">Bank card</label>
+      </div>
+      <button class="place" type="submit">Place order</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+    <button class="place" id="to-checkout" style="width:100%" hidden>Continue to checkout</button>
+  </div>
+</aside>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('fr-MA') + ' MAD';
+let DATA, cart = JSON.parse(localStorage.getItem('cart') || '[]'), cat = 'All';
+
+fetch('/api/products').then(r => r.json()).then(d => {
+  DATA = d;
+  $('#city').innerHTML += d.cities.map(c => `<option>${c}</option>`).join('');
+  const cats = ['All', ...new Set(d.products.map(p => p.cat))];
+  $('#filters').innerHTML = cats.map(c => `<button class="${c === cat ? 'on' : ''}">${c}</button>`).join('');
+  render(); renderCart();
+});
+
+$('#filters').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  cat = e.target.textContent;
+  [...$('#filters').children].forEach(b => b.classList.toggle('on', b === e.target));
+  render();
+});
+
+function render() {
+  $('#grid').innerHTML = DATA.products.filter(p => cat === 'All' || p.cat === cat).map(p => `
+    <article class="card" data-id="${p.id}">
+      <div class="pic" style="background:hsl(${p.hue} 70% 90%)">${p.icon}</div>
+      <div class="info"><small>${p.cat}</small><h3>${p.name}</h3>
+        <div class="row"><span class="price">${fmt(p.price)}</span>
+        ${['Clothing', 'Running', 'Football'].includes(p.cat) ? `<select class="size" aria-label="Size"><option>S</option><option>M</option><option>L</option><option>XL</option></select>` : ''}</div>
+        <button class="add" style="margin-top:12px;width:100%">Add to cart</button></div>
+    </article>`).join('');
+  document.querySelectorAll('.card').forEach(tilt);
+}
+
+// 3D tilt that follows the pointer
+function tilt(el) {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    el.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(10px)`;
+  });
+  el.addEventListener('mouseleave', () => el.style.transform = '');
+}
+// Hero cube follows the pointer
+$('#hero').addEventListener('mousemove', e => {
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  $('#rig').style.setProperty('--ry', 20 + x * 50 + 'deg');
+  $('#rig').style.setProperty('--rx', -12 - y * 40 + 'deg');
+});
+
+$('#grid').addEventListener('click', e => {
+  if (!e.target.classList.contains('add')) return;
+  const card = e.target.closest('.card'), id = +card.dataset.id;
+  const size = card.querySelector('.size')?.value || '';
+  const ex = cart.find(i => i.id === id && i.size === size);
+  ex ? ex.qty++ : cart.push({ id, size, qty: 1 });
+  save(); toggle(true);
+});
+
+function save() { localStorage.setItem('cart', JSON.stringify(cart)); renderCart(); }
+function totals() {
+  const sub = cart.reduce((s, i) => s + DATA.products.find(p => p.id === i.id).price * i.qty, 0);
+  const ship = !sub || sub >= DATA.freeFrom ? 0 : DATA.shipping;
+  return { sub, ship, total: sub + ship };
+}
+function renderCart() {
+  if (!DATA) return;
+  $('#count').textContent = cart.reduce((s, i) => s + i.qty, 0);
+  $('#lines').innerHTML = cart.length ? cart.map((i, k) => {
+    const p = DATA.products.find(x => x.id === i.id);
+    return `<div class="line"><span class="ic">${p.icon}</span><span class="t">${p.name}${i.size ? ' · ' + i.size : ''}<br>${fmt(p.price)}</span>
+      <span class="qty"><button data-k="${k}" data-d="-1">−</button> ${i.qty} <button data-k="${k}" data-d="1">+</button></span></div>`;
+  }).join('') : '<p class="empty">Your cart is empty. Add something to get moving.</p>';
+  const t = totals();
+  $('#sum').innerHTML = cart.length ? `<div><span>Subtotal</span><span>${fmt(t.sub)}</span></div>
+    <div><span>Delivery</span><span>${t.ship ? fmt(t.ship) : 'Free'}</span></div>
+    <div class="tot"><span>Total</span><span>${fmt(t.total)}</span></div>` : '';
+  $('#to-checkout').hidden = !cart.length || !$('#form').hidden;
+}
+$('#lines').addEventListener('click', e => {
+  const k = e.target.dataset.k; if (k === undefined) return;
+  cart[k].qty += +e.target.dataset.d;
+  if (cart[k].qty < 1) cart.splice(k, 1);
+  save();
+});
+$('#to-checkout').onclick = () => { $('#form').hidden = false; $('#to-checkout').hidden = true; };
+
+function toggle(open) {
+  $('#drawer').classList.toggle('open', open); $('#veil').classList.toggle('open', open);
+}
+$('#open-cart').onclick = () => toggle(true);
+$('#close-cart').onclick = $('#veil').onclick = () => toggle(false);
+
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#msg'), btn = e.target.querySelector('.place');
+  msg.className = 'msg'; msg.textContent = 'Placing your order…'; btn.disabled = true;
+  const body = Object.fromEntries(new FormData(e.target));
+  body.items = cart;
+  try {
+    const res = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.error);
+    if (out.redirect) return location.href = out.redirect;
+    msg.className = 'msg ok';
+    msg.textContent = `Order ${out.orderId} confirmed. We will call you to confirm delivery.`;
+    cart = []; save(); e.target.reset();
+  } catch (err) { msg.className = 'msg err'; msg.textContent = err.message || 'Something went wrong. Try again.'; }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
